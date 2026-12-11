@@ -40,3 +40,18 @@ variable "db_password" {
   sensitive   = true
 }
 
+terraform {
+  required_version = "~> 1.9"
+ 
+  backend "s3" {
+    bucket         = "group1a-task-tracker-031871827629"   # YOUR bucket
+    key            = "infra/terraform.tfstate"
+    region         = "eu-west-1"
+    dynamodb_table = "group1a-tflock"                 # YOUR table
+    encrypt        = true
+  }
+ 
+  #required_providers {
+    #aws = { source = "hashicorp/aws", version = "~> 5.60" }
+  #}
+}
